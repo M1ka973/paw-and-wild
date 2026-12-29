@@ -39,6 +39,21 @@ CREATE TABLE IF NOT EXISTS RESERVER (
     FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id)
 ) ENGINE=InnoDB;
 
+-- Les comptes utilisateurs.
+-- tel est en texte pour garder le 0 du début.
+-- mdp contient le mot de passe haché avec password_hash(), jamais en clair.
+CREATE TABLE IF NOT EXISTS UTILISATEUR (
+  id     INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+  prenom VARCHAR(50)      NOT NULL,
+  nom    VARCHAR(50)      NOT NULL,
+  age    TINYINT UNSIGNED NOT NULL,
+  email  VARCHAR(150)     NOT NULL,
+  tel    VARCHAR(20)      NOT NULL,
+  mdp    VARCHAR(255)     NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_utilisateur_email (email)
+) ENGINE=InnoDB;
+
 -- INSERT IGNORE : réimporter le fichier ne crée pas de doublons.
 INSERT IGNORE INTO HEBERGEMENT (id, nom, prix_nuit, personnes_max, chiens_max) VALUES
   (1, 'Lodge Safari',    89.00, 2, 1),
