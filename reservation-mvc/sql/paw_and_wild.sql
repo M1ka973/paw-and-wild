@@ -1,0 +1,46 @@
+-- Base de données de Paw & Wild
+-- À importer dans phpMyAdmin (onglet Importer) ou à coller dans l'onglet SQL.
+
+CREATE DATABASE IF NOT EXISTS paw_and_wild
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE paw_and_wild;
+
+SET NAMES utf8mb4;
+
+-- Les trois hébergements : le prix et les capacités viennent d'ici.
+CREATE TABLE IF NOT EXISTS HEBERGEMENT (
+  id            INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+  nom           VARCHAR(50)      NOT NULL,
+  prix_nuit     DECIMAL(8,2)     NOT NULL,
+  personnes_max TINYINT UNSIGNED NOT NULL,
+  chiens_max    TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_hebergement_nom (nom)
+) ENGINE=InnoDB;
+
+-- Une ligne = une réservation.
+-- prix_nuit et prix_total sont recopiés : si le tarif change plus tard,
+-- les anciennes réservations gardent le prix payé.
+CREATE TABLE IF NOT EXISTS RESERVER (
+  id               INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+  id_hebergement   INT UNSIGNED     NOT NULL,
+  nom              VARCHAR(100)     NOT NULL,
+  email            VARCHAR(150)     NOT NULL,
+  date_arrivee     DATE             NOT NULL,
+  date_depart      DATE             NOT NULL,
+  nb_personnes     TINYINT UNSIGNED NOT NULL,
+  nb_chiens        TINYINT UNSIGNED NOT NULL,
+  prix_nuit        DECIMAL(8,2)     NOT NULL,
+  prix_total       DECIMAL(10,2)    NOT NULL,
+  message          TEXT             NULL,
+  date_reservation DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_reserver_hebergement
+    FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id)
+) ENGINE=InnoDB;
+
+-- INSERT IGNORE : réimporter le fichier ne crée pas de doublons.
+INSERT IGNORE INTO HEBERGEMENT (id, nom, prix_nuit, personnes_max, chiens_max) VALUES
+  (1, 'Lodge Safari',    89.00, 2, 1),
+  (2, 'Chalet Forest',  129.00, 4, 2),
+  (3, 'Cottage Nature', 179.00, 6, 2);

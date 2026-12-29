@@ -1,0 +1,16 @@
+/* Styles ajoutés pour la réservation, chargés après style.css */
+.champ-large {
+  grid-column: 1 / -1;
+}
+.alerte {
+  margin: 0 0 12px;
+  padding: 13px 18px;
+  border-left: 3px solid var(--terracotta);
+  background: #fff;
+}
+.confirmation {
+  max-width: 640px;
+}
+.confirmation table {
+  margin: 26px 0;
+}
