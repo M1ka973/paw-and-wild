@@ -23,6 +23,11 @@
           <a href="./#hebergements">Hébergements</a>
           <a href="./#activites">Activités</a>
           <a href="./#contact">Contact</a>
+          <?php if (isset($_SESSION['id_utilisateur'])): ?>
+            <a href="./?action=deconnexion">Déconnexion (<?= e($_SESSION['prenom']) ?>)</a>
+          <?php else: ?>
+            <a href="./?action=connexion">Connexion</a>
+          <?php endif; ?>
         </nav>
         <a class="button button-small" href="./?action=reserver"
           >Réserver un séjour</a

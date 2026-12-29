@@ -8,6 +8,16 @@
   border-left: 3px solid var(--terracotta);
   background: #fff;
 }
+.message {
+  margin: 0 0 12px;
+  padding: 13px 18px;
+  border-left: 3px solid var(--forest);
+  background: #fff;
+}
+.liens-compte a {
+  color: var(--terracotta);
+  font-weight: bold;
+}
 .confirmation {
   max-width: 640px;
 }

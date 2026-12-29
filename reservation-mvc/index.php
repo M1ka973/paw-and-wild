@@ -1,13 +1,17 @@
 <?php
 // Routeur : lit ?action=... et appelle le bon contrôleur
-session_start();
+// httponly : le cookie est invisible en JavaScript
+// samesite : il n'est pas envoyé avec un formulaire venant d'un autre site
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 date_default_timezone_set('Europe/Paris');
 
 require 'app/config/config.php';
 require 'app/modeles/Hebergement.php';
 require 'app/modeles/Reservation.php';
+require 'app/modeles/Utilisateur.php';
 require 'app/controleurs/AccueilControleur.php';
 require 'app/controleurs/ReservationControleur.php';
+require 'app/controleurs/UtilisateurControleur.php';
 
 // Protège l'affichage contre l'injection de HTML (faille XSS)
 function e($texte)
@@ -29,6 +33,21 @@ try {
     } elseif ($action === 'confirmation') {
         $controleur = new ReservationControleur();
         $controleur->confirmation();
+    } elseif ($action === 'inscription') {
+        $controleur = new UtilisateurControleur();
+        $controleur->inscription();
+    } elseif ($action === 'connexion') {
+        $controleur = new UtilisateurControleur();
+        $controleur->connexion();
+    } elseif ($action === 'deconnexion') {
+        $controleur = new UtilisateurControleur();
+        $controleur->deconnexion();
+    } elseif ($action === 'mdp_oublie') {
+        $controleur = new UtilisateurControleur();
+        $controleur->mdpOublie();
+    } elseif ($action === 'nouveau_mdp') {
+        $controleur = new UtilisateurControleur();
+        $controleur->nouveauMdp();
     } else {
         $controleur = new AccueilControleur();
         $controleur->index();

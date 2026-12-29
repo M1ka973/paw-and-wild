@@ -29,16 +29,31 @@ Si MySQL a un mot de passe ou un autre port, modifier `app/config/config.php`.
 4. `Reservation::reserver()` calcule le prix et fait l'`INSERT` dans `RESERVER`.
 5. Le visiteur est redirigé vers la page de confirmation.
 
+## Comptes utilisateurs
+
+`UtilisateurControleur` gère l'inscription, la connexion, la déconnexion et le mot de passe oublié. `Utilisateur` contient les requêtes sur les tables `UTILISATEUR` et `REINITIALISATION`.
+
+Mot de passe oublié :
+
+1. Le visiteur saisit son e-mail. Le site crée un code aléatoire valable une heure et enregistre son empreinte.
+2. **L'envoi d'e-mail est simulé** : XAMPP n'envoie pas d'e-mails sans configuration, le message est donc écrit dans `app/mails/dernier_mail.txt`.
+3. Le lien du message ouvre la page du nouveau mot de passe. Il ne marche qu'une fois.
+
+Pour de vrais e-mails, seule la méthode `envoyerMail()` est à remplacer. `URL_SITE`, dans `app/config/config.php`, doit correspondre à l'adresse du site.
+
 ## Choix à savoir expliquer
 
 - **Requêtes préparées (PDO)** : les données ne sont jamais collées dans le SQL, ce qui bloque l'injection SQL.
 - **`e()`** : échappe le texte affiché, contre la faille XSS.
 - **Prix lu en base** : il ne vient jamais du formulaire, le visiteur ne peut donc pas le modifier.
 - **Redirection après l'envoi** : actualiser la page ne crée pas de deuxième réservation.
+- **`password_hash()` et `password_verify()`** : le mot de passe n'est jamais enregistré en clair.
+- **Même message d'erreur ou de confirmation** : la connexion et l'oubli du mot de passe ne révèlent pas si un e-mail a un compte.
+- **`session_regenerate_id()`** : change le numéro de session à la connexion, contre le vol de session.
 - **Table `HEBERGEMENT`** : évite de répéter les tarifs et capacités ; `RESERVER` y est reliée par une clé étrangère.
 
 Hypothèse : il existe un seul exemplaire de chaque hébergement.
 
 ## Auteur
 
-Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC et réservation a été écrite avec l'aide de Claude (IA).
+Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation et les comptes ont été écrits avec l'aide de Claude (IA).

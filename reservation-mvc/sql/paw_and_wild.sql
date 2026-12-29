@@ -54,6 +54,18 @@ CREATE TABLE IF NOT EXISTS UTILISATEUR (
   UNIQUE KEY uk_utilisateur_email (email)
 ) ENGINE=InnoDB;
 
+-- Les demandes de mot de passe oublié.
+-- jeton contient l'empreinte SHA-256 du code envoyé, pas le code lui-même.
+CREATE TABLE IF NOT EXISTS REINITIALISATION (
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_utilisateur INT UNSIGNED NOT NULL,
+  jeton          CHAR(64)     NOT NULL,
+  expiration     DATETIME     NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_reinitialisation_utilisateur
+    FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- INSERT IGNORE : réimporter le fichier ne crée pas de doublons.
 INSERT IGNORE INTO HEBERGEMENT (id, nom, prix_nuit, personnes_max, chiens_max) VALUES
   (1, 'Lodge Safari',    89.00, 2, 1),

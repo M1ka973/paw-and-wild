@@ -1,4 +1,7 @@
 <?php
+// Adresse du site, utilisée dans le lien de réinitialisation du mot de passe
+const URL_SITE = 'http://localhost/paw-and-wild/';
+
 // Connexion à MySQL (valeurs par défaut de XAMPP)
 function connexion()
 {
