@@ -24,6 +24,23 @@ function prix($montant)
     return number_format($montant, 0, ',', ' ') . ' €';
 }
 
+// Langue : choisie avec ?langue=..., gardée en session, français par défaut
+const LANGUES = ['fr' => 'Français', 'en' => 'English', 'de' => 'Deutsch', 'it' => 'Italiano'];
+$choix = $_GET['langue'] ?? $_SESSION['langue'] ?? 'fr';
+if (!is_string($choix) || !isset(LANGUES[$choix])) {
+    $choix = 'fr';
+}
+$_SESSION['langue'] = $choix;
+$textes = require 'app/langues/' . $choix . '.php';
+
+// Renvoie un texte dans la langue choisie.
+// Les %s du texte sont remplacés par les valeurs : t('err_deja_reserve', 'Lodge Safari')
+function t($cle, ...$valeurs)
+{
+    global $textes;
+    return vsprintf($textes[$cle], $valeurs);
+}
+
 $action = $_GET['action'] ?? 'accueil';
 
 try {
@@ -60,5 +77,5 @@ try {
     }
 } catch (PDOException $erreur) {
     error_log($erreur->getMessage());
-    echo 'Base de données indisponible : démarrez MySQL et importez sql/paw_and_wild.sql.';
+    echo t('err_bdd');
 }

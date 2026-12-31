@@ -30,7 +30,7 @@ class UtilisateurControleur
             }
         }
 
-        $this->afficher('inscription', 'Créer un compte', $valeurs, $erreurs);
+        $this->afficher('inscription', t('creer_compte'), $valeurs, $erreurs);
     }
 
     public function connexion()
@@ -48,10 +48,10 @@ class UtilisateurControleur
                 exit;
             }
             // Même message dans les deux cas : on ne dit pas si l'e-mail existe
-            $erreurs[] = 'E-mail ou mot de passe incorrect.';
+            $erreurs[] = t('err_connexion');
         }
 
-        $this->afficher('connexion', 'Connexion', $valeurs, $erreurs);
+        $this->afficher('connexion', t('connexion'), $valeurs, $erreurs);
     }
 
     public function deconnexion()
@@ -73,10 +73,10 @@ class UtilisateurControleur
                 $jeton = $this->utilisateur->creerJeton($compte['id']);
                 $this->envoyerMail($compte['email'], URL_SITE . '?action=nouveau_mdp&jeton=' . $jeton);
             }
-            $message = 'Si un compte existe avec cet e-mail, un lien valable une heure a été envoyé.';
+            $message = t('lien_envoye');
         }
 
-        $this->afficher('mdp_oublie', 'Mot de passe oublié', [], [], $message);
+        $this->afficher('mdp_oublie', t('mdp_oublie'), [], [], $message);
     }
 
     // Étape 2 : le lien ouvre cette page pour choisir un nouveau mot de passe
@@ -87,7 +87,7 @@ class UtilisateurControleur
         $idUtilisateur = is_string($jeton) ? $this->utilisateur->verifierJeton($jeton) : false;
 
         if (!$idUtilisateur) {
-            $this->afficher('mdp_oublie', 'Mot de passe oublié', [], ['Ce lien est invalide ou a expiré. Refaites une demande.']);
+            $this->afficher('mdp_oublie', t('mdp_oublie'), [], [t('err_lien')]);
             return;
         }
 
@@ -96,12 +96,12 @@ class UtilisateurControleur
 
             if (empty($erreurs)) {
                 $this->utilisateur->changerMdp($idUtilisateur, $this->champ('mdp'));
-                $this->afficher('connexion', 'Connexion', [], [], 'Mot de passe modifié. Vous pouvez vous connecter.');
+                $this->afficher('connexion', t('connexion'), [], [], t('mdp_modifie'));
                 return;
             }
         }
 
-        $this->afficher('nouveau_mdp', 'Nouveau mot de passe', ['jeton' => $jeton], $erreurs);
+        $this->afficher('nouveau_mdp', t('nouveau_mdp'), ['jeton' => $jeton], $erreurs);
     }
 
     // SIMULATION : XAMPP n'envoie pas d'e-mails sans configuration,
@@ -109,8 +109,8 @@ class UtilisateurControleur
     private function envoyerMail($email, $lien)
     {
         $texte = "À : $email\n"
-            . "Objet : Réinitialisation de votre mot de passe Paw & Wild\n\n"
-            . "Cliquez sur ce lien pour choisir un nouveau mot de passe (valable une heure) :\n"
+            . 'Objet : ' . t('mail_objet') . "\n\n"
+            . t('mail_texte') . "\n"
             . "$lien\n";
         file_put_contents('app/mails/dernier_mail.txt', $texte);
     }
@@ -129,19 +129,19 @@ class UtilisateurControleur
 
         if ($valeurs['prenom'] === '' || mb_strlen($valeurs['prenom']) > 50
             || $valeurs['nom'] === '' || mb_strlen($valeurs['nom']) > 50) {
-            $erreurs[] = 'Indiquez votre prénom et votre nom (50 caractères maximum).';
+            $erreurs[] = t('err_prenom_nom');
         }
         if (!ctype_digit($valeurs['age']) || $valeurs['age'] < 1 || $valeurs['age'] > 120) {
-            $erreurs[] = 'Indiquez un âge entre 1 et 120 ans.';
+            $erreurs[] = t('err_age');
         }
         // 10 à 15 chiffres, avec un + possible au début
         if (!preg_match('/^\+?[0-9]{10,15}$/', $valeurs['tel'])) {
-            $erreurs[] = 'Indiquez un numéro de téléphone valide.';
+            $erreurs[] = t('err_tel');
         }
         if (!filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL) || strlen($valeurs['email']) > 150) {
-            $erreurs[] = 'Indiquez une adresse e-mail valide.';
+            $erreurs[] = t('err_email');
         } elseif ($this->utilisateur->trouverParEmail($valeurs['email'])) {
-            $erreurs[] = 'Un compte existe déjà avec cet e-mail.';
+            $erreurs[] = t('err_compte_existe');
         }
 
         return array_merge($erreurs, $this->verifierMdp($valeurs['mdp']));
@@ -152,10 +152,10 @@ class UtilisateurControleur
         $erreurs = [];
         // password_hash() ne lit que les 72 premiers octets
         if (mb_strlen($mdp) < 8 || strlen($mdp) > 72) {
-            $erreurs[] = 'Le mot de passe doit contenir de 8 à 72 caractères.';
+            $erreurs[] = t('err_mdp_longueur');
         }
         if ($mdp !== $this->champ('mdp_confirmation')) {
-            $erreurs[] = 'Les deux mots de passe sont différents.';
+            $erreurs[] = t('err_mdp_differents');
         }
         return $erreurs;
     }

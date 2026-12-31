@@ -1,26 +1,26 @@
     <main>
       <section class="section reservation-section">
         <div class="container mes-reservations">
-          <p class="eyebrow">BONJOUR <?= e($_SESSION['prenom']) ?></p>
-          <h1>Mes réservations</h1>
+          <p class="eyebrow"><?= t('bonjour') ?> <?= e($_SESSION['prenom']) ?></p>
+          <h1><?= t('mes_reservations') ?></h1>
           <?php if ($message !== ''): ?>
             <p class="message"><?= e($message) ?></p>
           <?php endif; ?>
           <?php if (empty($reservations)): ?>
-            <p>Vous n’avez pas encore de réservation.</p>
-            <a class="button" href="./?action=reserver">Réserver un séjour</a>
+            <p><?= t('aucune_reservation') ?></p>
+            <a class="button" href="./?action=reserver"><?= t('reserver_sejour') ?></a>
           <?php else: ?>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>N°</th>
-                    <th>Hébergement</th>
-                    <th>Arrivée</th>
-                    <th>Départ</th>
-                    <th>Total</th>
-                    <th>État</th>
-                    <th>Annuler</th>
+                    <th><?= t('numero') ?></th>
+                    <th><?= t('hebergement') ?></th>
+                    <th><?= t('arrivee') ?></th>
+                    <th><?= t('depart') ?></th>
+                    <th><?= t('total') ?></th>
+                    <th><?= t('etat') ?></th>
+                    <th><?= t('annuler') ?></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -28,23 +28,23 @@
                     <tr>
                       <td><?= $r['id'] ?></td>
                       <td><?= e($r['hebergement']) ?></td>
-                      <td><?= date('d/m/Y', strtotime($r['date_arrivee'])) ?></td>
-                      <td><?= date('d/m/Y', strtotime($r['date_depart'])) ?></td>
+                      <td><?= date(t('format_date'), strtotime($r['date_arrivee'])) ?></td>
+                      <td><?= date(t('format_date'), strtotime($r['date_depart'])) ?></td>
                       <td><?= prix($r['prix_total']) ?></td>
                       <?php if ($r['statut'] === 'annulee'): ?>
-                        <td>Annulée</td>
+                        <td><?= t('etat_annulee') ?></td>
                         <td>-</td>
                       <?php elseif ($r['date_arrivee'] > date('Y-m-d')): ?>
-                        <td>À venir</td>
+                        <td><?= t('etat_a_venir') ?></td>
                         <td>
                           <form action="./?action=annuler" method="post"
-                                onsubmit="return confirm('Annuler cette réservation ?')">
+                                onsubmit="return confirm('<?= t('annuler_question') ?>')">
                             <input type="hidden" name="id" value="<?= $r['id'] ?>" />
-                            <button class="bouton-annuler" type="submit">Annuler</button>
+                            <button class="bouton-annuler" type="submit"><?= t('annuler') ?></button>
                           </form>
                         </td>
                       <?php else: ?>
-                        <td><?= $r['date_depart'] > date('Y-m-d') ? 'En cours' : 'Terminée' ?></td>
+                        <td><?= $r['date_depart'] > date('Y-m-d') ? t('etat_en_cours') : t('etat_terminee') ?></td>
                         <td>-</td>
                       <?php endif; ?>
                     </tr>

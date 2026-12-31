@@ -39,3 +39,18 @@
   background: var(--terracotta);
   color: #fff;
 }
+.langues {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 24px;
+  background: var(--deep);
+}
+.langues select {
+  padding: 4px 8px;
+  border: 1px solid var(--muted);
+  background: var(--deep);
+  color: var(--ivory);
+  font-size: 13px;
+  cursor: pointer;
+}

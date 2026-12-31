@@ -2,40 +2,39 @@
       <section class="hero">
         <div class="hero-copy">
           <div class="hero-content">
-            <p class="eyebrow eyebrow-light">LES VACANCES À 4 PATTES</p>
-            <h1>La nature<br />se partage.</h1>
+            <p class="eyebrow eyebrow-light"><?= t('hero_surtitre') ?></p>
+            <h1><?= t('hero_titre') ?></h1>
             <p class="hero-description">
-              Évadez-vous avec votre fidèle compagnon dans un village vacances
-              pensé pour vous deux.
+              <?= t('hero_texte') ?>
             </p>
             <a class="button" href="#hebergements"
-              >Découvrir nos séjours <span aria-hidden="true">→</span></a
+              ><?= t('hero_bouton') ?> <span aria-hidden="true">→</span></a
             >
           </div>
         </div>
         <div
           class="hero-photo"
           role="img"
-          aria-label="Chien profitant d'une promenade dans la nature"
+          aria-label="<?= t('hero_photo') ?>"
         ></div>
       </section>
 
       <section class="benefits">
         <div class="container benefits-grid">
           <div>
-            <span class="benefit-number">01</span><span>Chiens bienvenus</span>
+            <span class="benefit-number">01</span><span><?= t('avantage_1') ?></span>
           </div>
           <div>
             <span class="benefit-number">02</span
-            ><span>Espaces en pleine nature</span>
+            ><span><?= t('avantage_2') ?></span>
           </div>
           <div>
             <span class="benefit-number">03</span
-            ><span>Activités à partager</span>
+            ><span><?= t('avantage_3') ?></span>
           </div>
           <div>
             <span class="benefit-number">04</span
-            ><span>Séjours toute l’année</span>
+            ><span><?= t('avantage_4') ?></span>
           </div>
         </div>
       </section>
@@ -44,19 +43,18 @@
         <div
           class="intro-photo"
           role="img"
-          aria-label="Paysage naturel du domaine"
+          aria-label="<?= t('domaine_photo') ?>"
         ></div>
         <div class="intro-copy">
-          <p class="eyebrow">L’ESPRIT PAW &amp; WILD</p>
-          <h2>Enfin des vacances<br />pour toute la famille.</h2>
+          <p class="eyebrow"><?= t('domaine_surtitre') ?></p>
+          <h2><?= t('domaine_titre') ?></h2>
           <p>
-            Au cœur d’un écrin de verdure, notre domaine accueille les amoureux
-            de la nature et leurs compagnons à quatre pattes.
+            <?= t('domaine_texte') ?>
           </p>
           <ul class="intro-list">
-            <li>Hébergements adaptés aux animaux</li>
-            <li>Espaces de jeux et de promenade</li>
-            <li>Moments de détente à partager</li>
+            <li><?= t('domaine_point_1') ?></li>
+            <li><?= t('domaine_point_2') ?></li>
+            <li><?= t('domaine_point_3') ?></li>
           </ul>
         </div>
       </section>
@@ -65,43 +63,41 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">DORMIR AUTREMENT</p>
-              <h2>Votre refuge en pleine nature</h2>
+              <p class="eyebrow"><?= t('hebergements_surtitre') ?></p>
+              <h2><?= t('hebergements_titre') ?></h2>
             </div>
-            <p>Trois façons de s’évader, un même esprit de liberté.</p>
+            <p><?= t('hebergements_texte') ?></p>
           </div>
 
           <div class="stay-grid">
             <article class="stay-card">
               <div class="stay-image lodge-image">
-                <span class="photo-badge">NOUVEAU</span>
+                <span class="photo-badge"><?= t('badge_nouveau') ?></span>
               </div>
               <div class="stay-body">
                 <h3>Lodge Safari</h3>
-                <p>Une parenthèse insolite au plus près de la nature.</p>
-                <p class="capacity">&nbsp;2 personnes · 1 chien</p>
+                <p><?= t('lodge_texte') ?></p>
+                <p class="capacity"><?= t('lodge_capacite') ?></p>
                 <div class="stay-bottom">
-                  <p class="price"><?= prix($hebergements[0]['prix_nuit']) ?> <span>/ nuit</span></p>
-                  <a class="text-link" href="./?action=reserver&amp;hebergement=1">Réserver →</a>
+                  <p class="price"><?= prix($hebergements[0]['prix_nuit']) ?> <span><?= t('par_nuit') ?></span></p>
+                  <a class="text-link" href="./?action=reserver&amp;hebergement=1"><?= t('reserver') ?> →</a>
                 </div>
               </div>
             </article>
 
             <article class="stay-card">
               <div class="stay-image chalet-image">
-                <span class="photo-badge popular">LE PLUS POPULAIRE</span>
+                <span class="photo-badge popular"><?= t('badge_populaire') ?></span>
               </div>
               <div class="stay-body">
                 <h3>Chalet Forest</h3>
                 <p>
-                  Le charme du bois pour des vacances en famille, avec tout le
-                  confort nécessaire pour profiter de votre séjour avec vos
-                  compagnons.
+                  <?= t('chalet_texte') ?>
                 </p>
-                <p class="capacity">&nbsp;4 personnes · 2 chiens</p>
+                <p class="capacity"><?= t('chalet_capacite') ?></p>
                 <div class="stay-bottom">
-                  <p class="price"><?= prix($hebergements[1]['prix_nuit']) ?> <span>/ nuit</span></p>
-                  <a class="text-link" href="./?action=reserver&amp;hebergement=2">Réserver →</a>
+                  <p class="price"><?= prix($hebergements[1]['prix_nuit']) ?> <span><?= t('par_nuit') ?></span></p>
+                  <a class="text-link" href="./?action=reserver&amp;hebergement=2"><?= t('reserver') ?> →</a>
                 </div>
               </div>
             </article>
@@ -110,11 +106,11 @@
               <div class="stay-image cottage-image"></div>
               <div class="stay-body">
                 <h3>Cottage Nature</h3>
-                <p>Un refuge de charme avec un vaste espace extérieur.</p>
-                <p class="capacity">&nbsp;6 personnes · 2 chiens</p>
+                <p><?= t('cottage_texte') ?></p>
+                <p class="capacity"><?= t('cottage_capacite') ?></p>
                 <div class="stay-bottom">
-                  <p class="price"><?= prix($hebergements[2]['prix_nuit']) ?> <span>/ nuit</span></p>
-                  <a class="text-link" href="./?action=reserver&amp;hebergement=3">Réserver →</a>
+                  <p class="price"><?= prix($hebergements[2]['prix_nuit']) ?> <span><?= t('par_nuit') ?></span></p>
+                  <a class="text-link" href="./?action=reserver&amp;hebergement=3"><?= t('reserver') ?> →</a>
                 </div>
               </div>
             </article>
@@ -125,18 +121,17 @@
       <section class="section comparison-section">
         <div class="container">
           <div class="center-heading">
-            <p class="eyebrow">FAITES VOTRE CHOIX</p>
-            <h2 class="comparison-title">Comparez nos hébergements</h2>
+            <p class="eyebrow"><?= t('comparatif_surtitre') ?></p>
+            <h2 class="comparison-title"><?= t('comparatif_titre') ?></h2>
             <p>
-              Choisissez le refuge qui correspond à vos envies et à celles de
-              votre compagnon.
+              <?= t('comparatif_texte') ?>
             </p>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Caractéristiques</th>
+                  <th><?= t('caracteristiques') ?></th>
                   <th>Lodge Safari</th>
                   <th>Chalet Forest</th>
                   <th>Cottage Nature</th>
@@ -144,37 +139,37 @@
               </thead>
               <tbody>
                 <tr>
-                  <th>Capacité</th>
-                  <td>2 personnes</td>
-                  <td>4 personnes</td>
-                  <td>6 personnes</td>
+                  <th><?= t('capacite') ?></th>
+                  <td><?= t('personnes_2') ?></td>
+                  <td><?= t('personnes_4') ?></td>
+                  <td><?= t('personnes_6') ?></td>
                 </tr>
                 <tr>
-                  <th>Chiens accueillis</th>
-                  <td>1 chien</td>
-                  <td>2 chiens</td>
-                  <td>2 chiens</td>
+                  <th><?= t('chiens_accueillis') ?></th>
+                  <td><?= t('chien_1') ?></td>
+                  <td><?= t('chiens_2') ?></td>
+                  <td><?= t('chiens_2') ?></td>
                 </tr>
                 <tr>
-                  <th>Terrasse</th>
-                  <td>Oui</td>
-                  <td>Oui</td>
-                  <td>Oui</td>
+                  <th><?= t('terrasse') ?></th>
+                  <td><?= t('oui') ?></td>
+                  <td><?= t('oui') ?></td>
+                  <td><?= t('oui') ?></td>
                 </tr>
                 <tr>
-                  <th>Cuisine équipée</th>
-                  <td>Non</td>
-                  <td>Oui</td>
-                  <td>Oui</td>
+                  <th><?= t('cuisine') ?></th>
+                  <td><?= t('non') ?></td>
+                  <td><?= t('oui') ?></td>
+                  <td><?= t('oui') ?></td>
                 </tr>
                 <tr>
-                  <th>Espace extérieur privatif</th>
-                  <td>Non</td>
-                  <td>Oui</td>
-                  <td>Oui</td>
+                  <th><?= t('exterieur') ?></th>
+                  <td><?= t('non') ?></td>
+                  <td><?= t('oui') ?></td>
+                  <td><?= t('oui') ?></td>
                 </tr>
                 <tr class="table-price">
-                  <th>Tarif par nuit</th>
+                  <th><?= t('tarif_nuit') ?></th>
                   <td><?= prix($hebergements[0]['prix_nuit']) ?></td>
                   <td><?= prix($hebergements[1]['prix_nuit']) ?></td>
                   <td><?= prix($hebergements[2]['prix_nuit']) ?></td>
@@ -187,21 +182,20 @@
 
       <section class="section container activities-section" id="activites">
         <div class="center-heading">
-          <p class="eyebrow">BOUGER, EXPLORER, RESPIRER</p>
-          <h2>Des souvenirs à quatre pattes</h2>
+          <p class="eyebrow"><?= t('activites_surtitre') ?></p>
+          <h2><?= t('activites_titre') ?></h2>
         </div>
         <div class="activity-grid">
           <article class="activity-card">
             <div
               class="activity-image hiking-image"
               role="img"
-              aria-label="Randonnée avec un chien"
+              aria-label="<?= t('rando_photo') ?>"
             ></div>
             <div class="activity-copy">
-              <h3>Randonnées canines</h3>
+              <h3><?= t('rando_titre') ?></h3>
               <p>
-                Explorez les sentiers et découvrez de nouveaux paysages avec
-                votre compagnon.
+                <?= t('rando_texte') ?>
               </p>
             </div>
           </article>
@@ -209,13 +203,12 @@
             <div
               class="activity-image games-image"
               role="img"
-              aria-label="Chien jouant en plein air"
+              aria-label="<?= t('jeux_photo') ?>"
             ></div>
             <div class="activity-copy">
-              <h3>Jeux et sports canins</h3>
+              <h3><?= t('jeux_titre') ?></h3>
               <p>
-                Partagez des moments de jeu dans nos espaces dédiés aux
-                activités de plein air.
+                <?= t('jeux_texte') ?>
               </p>
             </div>
           </article>
@@ -227,14 +220,13 @@
           <div
             class="wellness-photo"
             role="img"
-            aria-label="Moment de détente pour un chien"
+            aria-label="<?= t('bienetre_photo') ?>"
           ></div>
           <div class="wellness-copy">
-            <p class="eyebrow eyebrow-light">UNE PAUSE BIEN MÉRITÉE</p>
-            <h2>Le bien-être,<br />aussi pour eux.</h2>
+            <p class="eyebrow eyebrow-light"><?= t('bienetre_surtitre') ?></p>
+            <h2><?= t('bienetre_titre') ?></h2>
             <p>
-              Offrez à votre compagnon un moment de calme et de douceur après
-              une journée riche en aventures.
+              <?= t('bienetre_texte') ?>
             </p>
           </div>
         </div>
@@ -243,14 +235,13 @@
       <section class="section reservation-section" id="reservation">
         <div class="container reservation-grid">
           <div class="reservation-intro">
-            <p class="eyebrow">PRÉPAREZ VOTRE ESCAPADE</p>
-            <h2>On part<br />ensemble ?</h2>
+            <p class="eyebrow"><?= t('resa_surtitre') ?></p>
+            <h2><?= t('resa_titre_accueil') ?></h2>
             <p>
-              Choisissez votre hébergement et envoyez-nous votre demande de
-              séjour.
+              <?= t('resa_texte_accueil') ?>
             </p>
             <div class="reservation-note">
-              Une question ? Retrouvez-nous dans la rubrique contact.
+              <?= t('resa_note') ?>
             </div>
           </div>
           <?php require 'app/vues/reservation/_champs.php'; ?>
@@ -260,17 +251,17 @@
       <section class="section faq-section">
         <div class="faq-container">
           <div class="center-heading">
-            <p class="eyebrow">AVANT DE PARTIR</p>
-            <h2>Questions fréquentes</h2>
+            <p class="eyebrow"><?= t('faq_surtitre') ?></p>
+            <h2><?= t('faq_titre') ?></h2>
           </div>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Combien de chiens puis-je emmener ?</summary>
-              <p>Selon l’hébergement, un ou deux chiens sont les bienvenus.</p>
+              <summary><?= t('faq_question_1') ?></summary>
+              <p><?= t('faq_reponse_1') ?></p>
             </details>
             <details class="faq-item">
-              <summary>Les activités sont-elles accessibles à tous ?</summary>
-              <p>Les activités sont adaptées au rythme de chaque compagnon.</p>
+              <summary><?= t('faq_question_2') ?></summary>
+              <p><?= t('faq_reponse_2') ?></p>
             </details>
           </div>
         </div>

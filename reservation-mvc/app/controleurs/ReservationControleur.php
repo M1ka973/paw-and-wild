@@ -39,7 +39,7 @@ class ReservationControleur
         }
 
         $hebergements = $this->hebergement->tous();
-        $titre = 'Réserver un séjour — Paw & Wild';
+        $titre = t('reserver_sejour') . ' — Paw & Wild';
 
         require 'app/vues/commun/entete.php';
         require 'app/vues/reservation/formulaire.php';
@@ -57,7 +57,7 @@ class ReservationControleur
         }
 
         $nuits = $this->reservation->nombreNuits($reservation['date_arrivee'], $reservation['date_depart']);
-        $titre = 'Réservation confirmée — Paw & Wild';
+        $titre = t('confirmation_titre_page') . ' — Paw & Wild';
 
         require 'app/vues/commun/entete.php';
         require 'app/vues/reservation/confirmation.php';
@@ -75,7 +75,7 @@ class ReservationControleur
         $reservations = $this->reservation->parUtilisateur($_SESSION['id_utilisateur']);
         $message = $_SESSION['message'] ?? '';
         unset($_SESSION['message']);
-        $titre = 'Mes réservations — Paw & Wild';
+        $titre = t('mes_reservations') . ' — Paw & Wild';
 
         require 'app/vues/commun/entete.php';
         require 'app/vues/reservation/mes_reservations.php';
@@ -89,9 +89,9 @@ class ReservationControleur
             $id = (int) ($_POST['id'] ?? 0);
 
             if ($this->reservation->annuler($id, $_SESSION['id_utilisateur'])) {
-                $_SESSION['message'] = 'La réservation n° ' . $id . ' est annulée.';
+                $_SESSION['message'] = t('annulation_ok', $id);
             } else {
-                $_SESSION['message'] = 'Cette réservation ne peut pas être annulée.';
+                $_SESSION['message'] = t('annulation_impossible');
             }
         }
 
@@ -104,13 +104,13 @@ class ReservationControleur
         $erreurs = [];
 
         if ($valeurs['nom'] === '' || mb_strlen($valeurs['nom']) > 100) {
-            $erreurs[] = 'Indiquez votre nom (100 caractères maximum).';
+            $erreurs[] = t('err_nom');
         }
         if (!filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL) || strlen($valeurs['email']) > 150) {
-            $erreurs[] = 'Indiquez une adresse e-mail valide.';
+            $erreurs[] = t('err_email');
         }
         if (mb_strlen($valeurs['message']) > 2000) {
-            $erreurs[] = 'Le message est limité à 2000 caractères.';
+            $erreurs[] = t('err_message');
         }
 
         $datesValides = $this->dateValide($valeurs['date_arrivee'])
@@ -118,26 +118,26 @@ class ReservationControleur
             && $valeurs['date_arrivee'] >= date('Y-m-d')
             && $valeurs['date_depart'] > $valeurs['date_arrivee'];
         if (!$datesValides) {
-            $erreurs[] = 'L’arrivée doit être à partir d’aujourd’hui et le départ après l’arrivée.';
+            $erreurs[] = t('err_dates');
         }
 
         if (!$hebergement) {
-            $erreurs[] = 'Choisissez un hébergement.';
+            $erreurs[] = t('err_hebergement');
             return $erreurs;
         }
 
         // ctype_digit : uniquement des chiffres, donc ni négatif ni virgule
         if (!ctype_digit($valeurs['nb_personnes']) || $valeurs['nb_personnes'] < 1
             || $valeurs['nb_personnes'] > $hebergement['personnes_max']) {
-            $erreurs[] = $hebergement['nom'] . ' accueille de 1 à ' . $hebergement['personnes_max'] . ' personnes.';
+            $erreurs[] = t('err_personnes', $hebergement['nom'], $hebergement['personnes_max']);
         }
         if (!ctype_digit($valeurs['nb_chiens']) || $valeurs['nb_chiens'] > $hebergement['chiens_max']) {
-            $erreurs[] = $hebergement['nom'] . ' accueille ' . $hebergement['chiens_max'] . ' chien(s) maximum.';
+            $erreurs[] = t('err_chiens', $hebergement['nom'], $hebergement['chiens_max']);
         }
 
         if ($datesValides && !$this->reservation->estLibre(
             $hebergement['id'], $valeurs['date_arrivee'], $valeurs['date_depart'])) {
-            $erreurs[] = $hebergement['nom'] . ' est déjà réservé à ces dates.';
+            $erreurs[] = t('err_deja_reserve', $hebergement['nom']);
         }
 
         return $erreurs;

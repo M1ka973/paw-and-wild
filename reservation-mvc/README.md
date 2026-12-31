@@ -49,6 +49,16 @@ La page `./?action=mes_reservations` liste les séjours du compte. Un séjour pe
 
 Si la base existait avant cet ajout, importer une fois `sql/mise_a_jour_reservations.sql`.
 
+## Langues
+
+Le site existe en français (par défaut), anglais, allemand et italien. Les textes sont dans `app/langues/`, un fichier par langue, avec les mêmes clés partout.
+
+1. Le visiteur choisit une langue dans le menu déroulant : le formulaire recharge la même page avec `langue=en`.
+2. `index.php` vérifie que la langue existe, la garde en session et charge le bon fichier.
+3. Les vues et les contrôleurs affichent les textes avec `t('cle')`.
+
+Pour modifier un texte, changer sa valeur dans les quatre fichiers. Pour ajouter une langue, copier `fr.php`, le traduire et l'ajouter au tableau `LANGUES` de `index.php`.
+
 ## Choix à savoir expliquer
 
 - **Requêtes préparées (PDO)** : les données ne sont jamais collées dans le SQL, ce qui bloque l'injection SQL.

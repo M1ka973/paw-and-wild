@@ -5,7 +5,7 @@
           <span class="brand-name">Paw Wild</span>
           <span class="brand-subtitle">NATURE RESORT</span>
         </a>
-        <p>La nature se partage, les souvenirs aussi.</p>
+        <p><?= t('slogan') ?></p>
         <span class="copyright">© 2026 Paw Wild</span>
       </div>
     </footer>
