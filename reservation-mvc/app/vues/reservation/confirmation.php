@@ -15,7 +15,11 @@
               <tr class="table-price"><th>Total</th><td><?= prix($reservation['prix_total']) ?></td></tr>
             </tbody>
           </table>
-          <a class="button" href="./">Retour à l’accueil</a>
+          <?php if (isset($_SESSION['id_utilisateur'])): ?>
+            <a class="button" href="./?action=mes_reservations">Voir mes réservations</a>
+          <?php else: ?>
+            <a class="button" href="./">Retour à l’accueil</a>
+          <?php endif; ?>
         </div>
       </section>
     </main>

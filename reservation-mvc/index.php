@@ -33,6 +33,12 @@ try {
     } elseif ($action === 'confirmation') {
         $controleur = new ReservationControleur();
         $controleur->confirmation();
+    } elseif ($action === 'mes_reservations') {
+        $controleur = new ReservationControleur();
+        $controleur->mesReservations();
+    } elseif ($action === 'annuler') {
+        $controleur = new ReservationControleur();
+        $controleur->annuler();
     } elseif ($action === 'inscription') {
         $controleur = new UtilisateurControleur();
         $controleur->inscription();

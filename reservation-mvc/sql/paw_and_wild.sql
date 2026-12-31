@@ -18,27 +18,6 @@ CREATE TABLE IF NOT EXISTS HEBERGEMENT (
   UNIQUE KEY uk_hebergement_nom (nom)
 ) ENGINE=InnoDB;
 
--- Une ligne = une réservation.
--- prix_nuit et prix_total sont recopiés : si le tarif change plus tard,
--- les anciennes réservations gardent le prix payé.
-CREATE TABLE IF NOT EXISTS RESERVER (
-  id               INT UNSIGNED     NOT NULL AUTO_INCREMENT,
-  id_hebergement   INT UNSIGNED     NOT NULL,
-  nom              VARCHAR(100)     NOT NULL,
-  email            VARCHAR(150)     NOT NULL,
-  date_arrivee     DATE             NOT NULL,
-  date_depart      DATE             NOT NULL,
-  nb_personnes     TINYINT UNSIGNED NOT NULL,
-  nb_chiens        TINYINT UNSIGNED NOT NULL,
-  prix_nuit        DECIMAL(8,2)     NOT NULL,
-  prix_total       DECIMAL(10,2)    NOT NULL,
-  message          TEXT             NULL,
-  date_reservation DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_reserver_hebergement
-    FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id)
-) ENGINE=InnoDB;
-
 -- Les comptes utilisateurs.
 -- tel est en texte pour garder le 0 du début.
 -- mdp contient le mot de passe haché avec password_hash(), jamais en clair.
@@ -52,6 +31,32 @@ CREATE TABLE IF NOT EXISTS UTILISATEUR (
   mdp    VARCHAR(255)     NOT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uk_utilisateur_email (email)
+) ENGINE=InnoDB;
+
+-- Une ligne = une réservation.
+-- prix_nuit et prix_total sont recopiés : si le tarif change plus tard,
+-- les anciennes réservations gardent le prix payé.
+-- id_utilisateur est vide si le visiteur a réservé sans compte.
+CREATE TABLE IF NOT EXISTS RESERVER (
+  id               INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+  id_hebergement   INT UNSIGNED     NOT NULL,
+  id_utilisateur   INT UNSIGNED     NULL,
+  nom              VARCHAR(100)     NOT NULL,
+  email            VARCHAR(150)     NOT NULL,
+  date_arrivee     DATE             NOT NULL,
+  date_depart      DATE             NOT NULL,
+  nb_personnes     TINYINT UNSIGNED NOT NULL,
+  nb_chiens        TINYINT UNSIGNED NOT NULL,
+  prix_nuit        DECIMAL(8,2)     NOT NULL,
+  prix_total       DECIMAL(10,2)    NOT NULL,
+  message          TEXT             NULL,
+  statut           ENUM('confirmee', 'annulee') NOT NULL DEFAULT 'confirmee',
+  date_reservation DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_reserver_hebergement
+    FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id),
+  CONSTRAINT fk_reserver_utilisateur
+    FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR (id)
 ) ENGINE=InnoDB;
 
 -- Les demandes de mot de passe oublié.

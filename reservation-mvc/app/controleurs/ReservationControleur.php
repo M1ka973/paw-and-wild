@@ -29,7 +29,7 @@ class ReservationControleur
             $erreurs = $this->verifier($valeurs, $hebergement);
 
             if (empty($erreurs)) {
-                $id = $this->reservation->reserver($hebergement, $valeurs);
+                $id = $this->reservation->reserver($hebergement, $valeurs, $_SESSION['id_utilisateur'] ?? null);
 
                 // Redirection : actualiser la page ne réserve pas une deuxième fois
                 $_SESSION['id_reservation'] = $id;
@@ -62,6 +62,40 @@ class ReservationControleur
         require 'app/vues/commun/entete.php';
         require 'app/vues/reservation/confirmation.php';
         require 'app/vues/commun/pied.php';
+    }
+
+    // Liste les réservations du compte connecté
+    public function mesReservations()
+    {
+        if (!isset($_SESSION['id_utilisateur'])) {
+            header('Location: ./?action=connexion');
+            exit;
+        }
+
+        $reservations = $this->reservation->parUtilisateur($_SESSION['id_utilisateur']);
+        $message = $_SESSION['message'] ?? '';
+        unset($_SESSION['message']);
+        $titre = 'Mes réservations — Paw & Wild';
+
+        require 'app/vues/commun/entete.php';
+        require 'app/vues/reservation/mes_reservations.php';
+        require 'app/vues/commun/pied.php';
+    }
+
+    // Annule une réservation à venir (formulaire envoyé en POST)
+    public function annuler()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['id_utilisateur'])) {
+            $id = (int) ($_POST['id'] ?? 0);
+
+            if ($this->reservation->annuler($id, $_SESSION['id_utilisateur'])) {
+                $_SESSION['message'] = 'La réservation n° ' . $id . ' est annulée.';
+            } else {
+                $_SESSION['message'] = 'Cette réservation ne peut pas être annulée.';
+            }
+        }
+
+        header('Location: ./?action=mes_reservations');
     }
 
     // Vérifie les champs côté serveur et renvoie la liste des erreurs

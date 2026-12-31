@@ -41,6 +41,14 @@ Mot de passe oublié :
 
 Pour de vrais e-mails, seule la méthode `envoyerMail()` est à remplacer. `URL_SITE`, dans `app/config/config.php`, doit correspondre à l'adresse du site.
 
+## Mes réservations
+
+Une réservation faite en étant connecté est reliée au compte par `id_utilisateur`. Sans compte, la colonne reste vide (`NULL`).
+
+La page `./?action=mes_reservations` liste les séjours du compte. Un séjour peut être annulé jusqu'à la veille de l'arrivée. La ligne n'est pas supprimée : son `statut` devient `annulee`, ce qui garde l'historique et libère les dates.
+
+Si la base existait avant cet ajout, importer une fois `sql/mise_a_jour_reservations.sql`.
+
 ## Choix à savoir expliquer
 
 - **Requêtes préparées (PDO)** : les données ne sont jamais collées dans le SQL, ce qui bloque l'injection SQL.
@@ -48,6 +56,7 @@ Pour de vrais e-mails, seule la méthode `envoyerMail()` est à remplacer. `URL_
 - **Prix lu en base** : il ne vient jamais du formulaire, le visiteur ne peut donc pas le modifier.
 - **Redirection après l'envoi** : actualiser la page ne crée pas de deuxième réservation.
 - **`password_hash()` et `password_verify()`** : le mot de passe n'est jamais enregistré en clair.
+- **Annulation vérifiée dans le SQL** : le `WHERE` contrôle le compte et la date, un utilisateur ne peut donc pas annuler la réservation d'un autre.
 - **Même message d'erreur ou de confirmation** : la connexion et l'oubli du mot de passe ne révèlent pas si un e-mail a un compte.
 - **`session_regenerate_id()`** : change le numéro de session à la connexion, contre le vol de session.
 - **Table `HEBERGEMENT`** : évite de répéter les tarifs et capacités ; `RESERVER` y est reliée par une clé étrangère.

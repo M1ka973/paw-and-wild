@@ -24,3 +24,18 @@
 .confirmation table {
   margin: 26px 0;
 }
+.mes-reservations h1 {
+  margin-bottom: 26px;
+}
+.bouton-annuler {
+  padding: 7px 14px;
+  border: 1px solid var(--terracotta);
+  background: #fff;
+  color: var(--terracotta);
+  font-weight: bold;
+  cursor: pointer;
+}
+.bouton-annuler:hover {
+  background: var(--terracotta);
+  color: #fff;
+}

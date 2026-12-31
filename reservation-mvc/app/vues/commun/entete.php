@@ -24,7 +24,8 @@
           <a href="./#activites">Activités</a>
           <a href="./#contact">Contact</a>
           <?php if (isset($_SESSION['id_utilisateur'])): ?>
-            <a href="./?action=deconnexion">Déconnexion (<?= e($_SESSION['prenom']) ?>)</a>
+            <a href="./?action=mes_reservations">Mes réservations</a>
+            <a href="./?action=deconnexion">Déconnexion</a>
           <?php else: ?>
             <a href="./?action=connexion">Connexion</a>
           <?php endif; ?>
