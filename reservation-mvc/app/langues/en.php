@@ -177,4 +177,22 @@ return [
     'err_mdp_longueur' => 'The password must be 8 to 72 characters long.',
     'err_mdp_differents' => 'The two passwords do not match.',
     'err_bdd' => 'Database unavailable: start MySQL and import sql/paw_and_wild.sql.',
+
+    // Avis
+    'avis_surtitre' => 'YOUR REVIEWS',
+    'avis_titre' => 'They shared their stay',
+    'avis_precedent' => 'Previous reviews',
+    'avis_suivant' => 'Next reviews',
+    'avis_aucun' => 'No reviews yet. Be the first to share your experience.',
+    'avis_donner' => 'Leave a review',
+    'avis_connexion' => 'Log in to leave a review',
+    'avis_formulaire_titre' => 'Leave<br />a review',
+    'avis_formulaire_texte' => 'Your first name and last initial will be displayed. A new review of the same accommodation replaces the previous one.',
+    'avis_note' => 'Rating',
+    'avis_choisir_note' => 'Choose a rating',
+    'avis_commentaire' => 'Your review (500 characters maximum)',
+    'avis_publier' => 'Publish my review',
+    'avis_merci' => 'Thank you, your review has been published.',
+    'err_note' => 'Choose a rating from 1 to 5.',
+    'err_commentaire' => 'Write a review of up to 500 characters.',
 ];

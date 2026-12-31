@@ -76,3 +76,20 @@ INSERT IGNORE INTO HEBERGEMENT (id, nom, prix_nuit, personnes_max, chiens_max) V
   (1, 'Lodge Safari',    89.00, 2, 1),
   (2, 'Chalet Forest',  129.00, 4, 2),
   (3, 'Cottage Nature', 179.00, 6, 2);
+
+-- Les avis sur les hébergements. note va de 1 à 5.
+-- La clé unique limite à un avis par compte et par hébergement.
+CREATE TABLE IF NOT EXISTS AVIS (
+  id             INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+  id_utilisateur INT UNSIGNED     NOT NULL,
+  id_hebergement INT UNSIGNED     NOT NULL,
+  note           TINYINT UNSIGNED NOT NULL,
+  commentaire    VARCHAR(500)     NOT NULL,
+  date_avis      DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_avis (id_utilisateur, id_hebergement),
+  CONSTRAINT fk_avis_utilisateur
+    FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR (id),
+  CONSTRAINT fk_avis_hebergement
+    FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id)
+) ENGINE=InnoDB;

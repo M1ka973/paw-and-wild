@@ -232,6 +232,8 @@
         </div>
       </section>
 
+      <?php require 'app/vues/avis/liste.php'; ?>
+
       <section class="section reservation-section" id="reservation">
         <div class="container reservation-grid">
           <div class="reservation-intro">

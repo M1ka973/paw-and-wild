@@ -177,4 +177,22 @@ return [
     'err_mdp_longueur' => 'La password deve contenere da 8 a 72 caratteri.',
     'err_mdp_differents' => 'Le due password sono diverse.',
     'err_bdd' => 'Database non disponibile: avviate MySQL e importate sql/paw_and_wild.sql.',
+
+    // Avis
+    'avis_surtitre' => 'LE VOSTRE RECENSIONI',
+    'avis_titre' => 'Hanno condiviso il loro soggiorno',
+    'avis_precedent' => 'Recensioni precedenti',
+    'avis_suivant' => 'Recensioni successive',
+    'avis_aucun' => 'Ancora nessuna recensione. Condividete per primi la vostra esperienza.',
+    'avis_donner' => 'Lascia una recensione',
+    'avis_connexion' => 'Accedi per lasciare una recensione',
+    'avis_formulaire_titre' => 'Lascia<br />una recensione',
+    'avis_formulaire_texte' => 'Saranno visibili il vostro nome e l’iniziale del cognome. Una nuova recensione sullo stesso alloggio sostituisce la precedente.',
+    'avis_note' => 'Voto',
+    'avis_choisir_note' => 'Scegliere un voto',
+    'avis_commentaire' => 'La vostra recensione (massimo 500 caratteri)',
+    'avis_publier' => 'Pubblica la recensione',
+    'avis_merci' => 'Grazie, la vostra recensione è pubblicata.',
+    'err_note' => 'Scegliete un voto da 1 a 5.',
+    'err_commentaire' => 'Scrivete una recensione di massimo 500 caratteri.',
 ];

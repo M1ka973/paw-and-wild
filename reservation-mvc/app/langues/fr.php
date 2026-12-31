@@ -177,4 +177,22 @@ return [
     'err_mdp_longueur' => 'Le mot de passe doit contenir de 8 à 72 caractères.',
     'err_mdp_differents' => 'Les deux mots de passe sont différents.',
     'err_bdd' => 'Base de données indisponible : démarrez MySQL et importez sql/paw_and_wild.sql.',
+
+    // Avis
+    'avis_surtitre' => 'VOS AVIS',
+    'avis_titre' => 'Ils ont partagé leur séjour',
+    'avis_precedent' => 'Avis précédents',
+    'avis_suivant' => 'Avis suivants',
+    'avis_aucun' => 'Aucun avis pour le moment. Soyez le premier à partager votre expérience.',
+    'avis_donner' => 'Donner mon avis',
+    'avis_connexion' => 'Se connecter pour donner un avis',
+    'avis_formulaire_titre' => 'Donner<br />mon avis',
+    'avis_formulaire_texte' => 'Votre prénom et l’initiale de votre nom seront affichés. Un nouvel avis sur le même hébergement remplace le précédent.',
+    'avis_note' => 'Note',
+    'avis_choisir_note' => 'Choisir une note',
+    'avis_commentaire' => 'Votre avis (500 caractères maximum)',
+    'avis_publier' => 'Publier mon avis',
+    'avis_merci' => 'Merci, votre avis est publié.',
+    'err_note' => 'Choisissez une note de 1 à 5.',
+    'err_commentaire' => 'Écrivez un avis de 500 caractères maximum.',
 ];

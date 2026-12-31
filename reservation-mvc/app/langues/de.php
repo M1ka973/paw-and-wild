@@ -177,4 +177,22 @@ return [
     'err_mdp_longueur' => 'Das Passwort muss 8 bis 72 Zeichen lang sein.',
     'err_mdp_differents' => 'Die beiden Passwörter stimmen nicht überein.',
     'err_bdd' => 'Datenbank nicht verfügbar: Starten Sie MySQL und importieren Sie sql/paw_and_wild.sql.',
+
+    // Avis
+    'avis_surtitre' => 'IHRE BEWERTUNGEN',
+    'avis_titre' => 'Gäste erzählen von ihrem Aufenthalt',
+    'avis_precedent' => 'Vorherige Bewertungen',
+    'avis_suivant' => 'Nächste Bewertungen',
+    'avis_aucun' => 'Noch keine Bewertungen. Teilen Sie als Erste oder Erster Ihre Erfahrung.',
+    'avis_donner' => 'Bewertung abgeben',
+    'avis_connexion' => 'Anmelden, um eine Bewertung abzugeben',
+    'avis_formulaire_titre' => 'Bewertung<br />abgeben',
+    'avis_formulaire_texte' => 'Ihr Vorname und der Anfangsbuchstabe Ihres Nachnamens werden angezeigt. Eine neue Bewertung derselben Unterkunft ersetzt die vorherige.',
+    'avis_note' => 'Bewertung',
+    'avis_choisir_note' => 'Bewertung auswählen',
+    'avis_commentaire' => 'Ihre Bewertung (höchstens 500 Zeichen)',
+    'avis_publier' => 'Bewertung veröffentlichen',
+    'avis_merci' => 'Vielen Dank, Ihre Bewertung wurde veröffentlicht.',
+    'err_note' => 'Wählen Sie eine Bewertung von 1 bis 5.',
+    'err_commentaire' => 'Schreiben Sie eine Bewertung mit höchstens 500 Zeichen.',
 ];

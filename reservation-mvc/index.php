@@ -9,9 +9,11 @@ require 'app/config/config.php';
 require 'app/modeles/Hebergement.php';
 require 'app/modeles/Reservation.php';
 require 'app/modeles/Utilisateur.php';
+require 'app/modeles/Avis.php';
 require 'app/controleurs/AccueilControleur.php';
 require 'app/controleurs/ReservationControleur.php';
 require 'app/controleurs/UtilisateurControleur.php';
+require 'app/controleurs/AvisControleur.php';
 
 // Protège l'affichage contre l'injection de HTML (faille XSS)
 function e($texte)
@@ -71,6 +73,9 @@ try {
     } elseif ($action === 'nouveau_mdp') {
         $controleur = new UtilisateurControleur();
         $controleur->nouveauMdp();
+    } elseif ($action === 'avis') {
+        $controleur = new AvisControleur();
+        $controleur->donner();
     } else {
         $controleur = new AccueilControleur();
         $controleur->index();

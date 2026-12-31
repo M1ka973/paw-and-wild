@@ -49,6 +49,14 @@ La page `./?action=mes_reservations` liste les séjours du compte. Un séjour pe
 
 Si la base existait avant cet ajout, importer une fois `sql/mise_a_jour_reservations.sql`.
 
+## Avis
+
+L'accueil affiche les 12 derniers avis, avec la note, le texte, le prénom et l'hébergement. Les flèches sont gérées par `public/avis.js`.
+
+La page `./?action=avis` permet de donner un avis. `AvisControleur` renvoie vers la connexion si le visiteur n'a pas de compte ouvert. La table `AVIS` accepte un seul avis par compte et par hébergement : un nouvel envoi remplace l'ancien (`ON DUPLICATE KEY UPDATE`).
+
+Si la base existait avant cet ajout, réimporter `sql/paw_and_wild.sql` : seules les tables manquantes sont créées.
+
 ## Langues
 
 Le site existe en français (par défaut), anglais, allemand et italien. Les textes sont dans `app/langues/`, un fichier par langue, avec les mêmes clés partout.
@@ -75,4 +83,4 @@ Hypothèse : il existe un seul exemplaire de chaque hébergement.
 
 ## Auteur
 
-Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation et les comptes ont été écrits avec l'aide de Claude (IA).
+Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation, les comptes, les langues et les avis ont été écrits avec l'aide de Claude (IA).
