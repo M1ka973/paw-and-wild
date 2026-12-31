@@ -14,6 +14,7 @@ require 'app/controleurs/AccueilControleur.php';
 require 'app/controleurs/ReservationControleur.php';
 require 'app/controleurs/UtilisateurControleur.php';
 require 'app/controleurs/AvisControleur.php';
+require 'app/controleurs/ArticleControleur.php';
 
 // Protège l'affichage contre l'injection de HTML (faille XSS)
 function e($texte)
@@ -76,6 +77,9 @@ try {
     } elseif ($action === 'avis') {
         $controleur = new AvisControleur();
         $controleur->donner();
+    } elseif ($action === 'article') {
+        $controleur = new ArticleControleur();
+        $controleur->lire();
     } else {
         $controleur = new AccueilControleur();
         $controleur->index();

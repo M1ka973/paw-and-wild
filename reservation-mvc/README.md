@@ -57,6 +57,10 @@ La page `./?action=avis` permet de donner un avis. `AvisControleur` renvoie vers
 
 Si la base existait avant cet ajout, réimporter `sql/paw_and_wild.sql` : seules les tables manquantes sont créées.
 
+## Articles
+
+Trois articles sont liés depuis l'accueil : `./?action=article&id=vacances`, `randonnees` et `jeux`. `ArticleControleur` vérifie que l'article existe et choisit ses photos. Une seule vue, `app/vues/article/lire.php`, affiche les trois. Les textes sont dans `app/langues/`, avec des clés comme `article_jeux_titre`.
+
 ## Langues
 
 Le site existe en français (par défaut), anglais, allemand et italien. Les textes sont dans `app/langues/`, un fichier par langue, avec les mêmes clés partout.
@@ -83,4 +87,4 @@ Hypothèse : il existe un seul exemplaire de chaque hébergement.
 
 ## Auteur
 
-Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation, les comptes, les langues et les avis ont été écrits avec l'aide de Claude (IA).
+Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation, les comptes, les langues, les avis et les articles ont été écrits avec l'aide de Claude (IA).

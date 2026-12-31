@@ -56,6 +56,7 @@
             <li><?= t('domaine_point_2') ?></li>
             <li><?= t('domaine_point_3') ?></li>
           </ul>
+          <a class="article-lien" href="./?action=article&amp;id=vacances"><?= t('article_lire') ?> →</a>
         </div>
       </section>
 
@@ -197,6 +198,7 @@
               <p>
                 <?= t('rando_texte') ?>
               </p>
+              <a class="article-lien" href="./?action=article&amp;id=randonnees"><?= t('article_lire') ?> →</a>
             </div>
           </article>
           <article class="activity-card">
@@ -210,6 +212,7 @@
               <p>
                 <?= t('jeux_texte') ?>
               </p>
+              <a class="article-lien" href="./?action=article&amp;id=jeux"><?= t('article_lire') ?> →</a>
             </div>
           </article>
         </div>
