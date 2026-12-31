@@ -116,6 +116,7 @@
               </div>
             </article>
           </div>
+          <p class="offres-toutes"><a class="button" href="./?action=hebergements"><?= t('offres_toutes') ?></a></p>
         </div>
       </section>
 

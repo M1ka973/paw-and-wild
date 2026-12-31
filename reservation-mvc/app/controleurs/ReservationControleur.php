@@ -17,6 +17,13 @@ class ReservationControleur
         $erreurs = [];
         $valeurs = ['id_hebergement' => $_GET['hebergement'] ?? ''];
 
+        // Les filtres de la page des hébergements remplissent déjà le formulaire
+        foreach (['date_arrivee', 'date_depart', 'nb_personnes', 'nb_chiens'] as $champ) {
+            if (is_string($_GET[$champ] ?? null) && $_GET[$champ] !== '') {
+                $valeurs[$champ] = $_GET[$champ];
+            }
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $champs = ['nom', 'email', 'date_arrivee', 'date_depart',
                        'id_hebergement', 'nb_personnes', 'nb_chiens', 'message'];
@@ -113,10 +120,7 @@ class ReservationControleur
             $erreurs[] = t('err_message');
         }
 
-        $datesValides = $this->dateValide($valeurs['date_arrivee'])
-            && $this->dateValide($valeurs['date_depart'])
-            && $valeurs['date_arrivee'] >= date('Y-m-d')
-            && $valeurs['date_depart'] > $valeurs['date_arrivee'];
+        $datesValides = datesValides($valeurs['date_arrivee'], $valeurs['date_depart']);
         if (!$datesValides) {
             $erreurs[] = t('err_dates');
         }
@@ -141,12 +145,5 @@ class ReservationControleur
         }
 
         return $erreurs;
-    }
-
-    // Vérifie le format AAAA-MM-JJ et que la date existe (pas de 31 février)
-    private function dateValide($texte)
-    {
-        $date = DateTime::createFromFormat('Y-m-d', $texte);
-        return $date && $date->format('Y-m-d') === $texte;
     }
 }

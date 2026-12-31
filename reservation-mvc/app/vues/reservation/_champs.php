@@ -33,12 +33,12 @@
   </div>
   <div class="form-field">
     <label for="nb_personnes"><?= t('personnes') ?></label>
-    <input id="nb_personnes" name="nb_personnes" type="number" min="1" max="6"
+    <input id="nb_personnes" name="nb_personnes" type="number" min="1" max="<?= max(array_column($hebergements, 'personnes_max')) ?>"
            value="<?= e($valeurs['nb_personnes'] ?? '2') ?>" required />
   </div>
   <div class="form-field">
     <label for="nb_chiens"><?= t('chiens') ?></label>
-    <input id="nb_chiens" name="nb_chiens" type="number" min="0" max="2"
+    <input id="nb_chiens" name="nb_chiens" type="number" min="0" max="<?= max(array_column($hebergements, 'chiens_max')) ?>"
            value="<?= e($valeurs['nb_chiens'] ?? '1') ?>" required />
   </div>
   <div class="form-field champ-large">

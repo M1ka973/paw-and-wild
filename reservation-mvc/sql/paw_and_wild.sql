@@ -93,3 +93,28 @@ CREATE TABLE IF NOT EXISTS AVIS (
   CONSTRAINT fk_avis_hebergement
     FOREIGN KEY (id_hebergement) REFERENCES HEBERGEMENT (id)
 ) ENGINE=InnoDB;
+
+-- Catégorie et photo des hébergements, pour la page avec les filtres.
+-- IF NOT EXISTS (MariaDB, fourni avec XAMPP) : le fichier reste réimportable.
+ALTER TABLE HEBERGEMENT
+  ADD COLUMN IF NOT EXISTS categorie ENUM('vacances', 'chalet', 'maison', 'appartement') NOT NULL DEFAULT 'vacances',
+  ADD COLUMN IF NOT EXISTS photo VARCHAR(100) NOT NULL DEFAULT '';
+
+UPDATE HEBERGEMENT SET categorie = 'vacances', photo = 'lodge-safari.webp'   WHERE id = 1;
+UPDATE HEBERGEMENT SET categorie = 'chalet',   photo = 'chalet-forest.webp'  WHERE id = 2;
+UPDATE HEBERGEMENT SET categorie = 'maison',   photo = 'cottage-nature.webp' WHERE id = 3;
+
+INSERT IGNORE INTO HEBERGEMENT (id, nom, prix_nuit, personnes_max, chiens_max, categorie, photo) VALUES
+  (4,  'Chalet des Pins',         189.00, 8, 3, 'chalet',      'chalet_001.webp'),
+  (5,  'Chalet du Jardin',         99.00, 3, 1, 'chalet',      'chalet_002.webp'),
+  (6,  'Chalet des Moutons',      159.00, 6, 2, 'chalet',      'chalet_003.webp'),
+  (7,  'Chalet Triangle',         109.00, 2, 2, 'chalet',      'chalet_004.webp'),
+  (8,  'Chalet des Neiges',       209.00, 8, 2, 'chalet',      'chalet_eneigeer.webp'),
+  (9,  'Escale Plage',            139.00, 4, 1, 'vacances',    'vacances_001.webp'),
+  (10, 'Appartement Bois Clair',   79.00, 2, 1, 'appartement', 'vacances_002.webp'),
+  (11, 'Maison au Toit Rouge',    119.00, 4, 3, 'maison',      'vacances_003.webp'),
+  (12, 'Pavillon des Palmiers',   149.00, 5, 2, 'vacances',    'vacances_004.webp'),
+  (13, 'Villa des Fleurs',        169.00, 6, 2, 'maison',      'vacances_005.webp'),
+  (14, 'Appartement du Patio',     95.00, 4, 1, 'appartement', 'vacances_006.webp'),
+  (15, 'Villa du Grand Jardin',   229.00, 10, 4, 'maison',     'vacances_007.webp'),
+  (16, 'Maison du Bouleau',       125.00, 5, 3, 'maison',      'vacances_008.webp');

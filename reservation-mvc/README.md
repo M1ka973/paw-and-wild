@@ -1,6 +1,6 @@
 # Paw & Wild — version MVC avec réservation
 
-Le visiteur réserve le Lodge Safari, le Chalet Forest ou le Cottage Nature.
+Le visiteur choisit un hébergement, avec des filtres s'il le souhaite, puis le réserve.
 La réservation est enregistrée dans la table `RESERVER` de MySQL.
 
 ## Installation avec XAMPP
@@ -28,6 +28,17 @@ Si MySQL a un mot de passe ou un autre port, modifier `app/config/config.php`.
 3. À l'envoi, la même méthode vérifie les champs avec `verifier()` : dates, capacité, disponibilité.
 4. `Reservation::reserver()` calcule le prix et fait l'`INSERT` dans `RESERVER`.
 5. Le visiteur est redirigé vers la page de confirmation.
+
+## Hébergements et filtres
+
+La page `./?action=hebergements` liste tous les hébergements, du moins cher au plus cher. Les filtres sont la catégorie, le prix maximum, le nombre de personnes, le nombre de chiens et les dates.
+
+1. Le formulaire est en `GET` : les filtres sont visibles dans l'adresse et la page peut être partagée.
+2. `HebergementControleur::liste()` vérifie chaque filtre et ignore ceux qui sont incorrects.
+3. `Hebergement::filtrer()` ajoute une condition au `SELECT` pour chaque filtre rempli, avec des `?` pour les valeurs.
+4. Avec des dates, une sous-requête sur `RESERVER` retire les hébergements déjà pris.
+
+Pour ajouter un hébergement : mettre la photo dans `public/images/`, ajouter une ligne dans `HEBERGEMENT`, puis sa description `offre_<id>` dans les quatre fichiers de langue. Si la base existait avant cet ajout, réimporter `sql/paw_and_wild.sql`.
 
 ## Comptes utilisateurs
 
@@ -87,4 +98,4 @@ Hypothèse : il existe un seul exemplaire de chaque hébergement.
 
 ## Auteur
 
-Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation, les comptes, les langues, les avis et les articles ont été écrits avec l'aide de Claude (IA).
+Michael. La page d'origine (HTML et CSS) est mon travail ; la partie MVC, la réservation, les comptes, les langues, les avis, les articles et les filtres ont été écrits avec l'aide de Claude (IA).
